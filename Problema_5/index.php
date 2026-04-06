@@ -21,23 +21,23 @@
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // Obtener datos (evita errores si no existen)
+    //Obtener datos (evita errores si no existen)
     $nombre = $_POST["nombre"] ?? "";
     $edad = $_POST["edad"] ?? "";
 
-    // 🔹 TRIMMING (eliminar espacios)
+    //TRIMMING (eliminar espacios)
     $nombre = trim($nombre);
     $edad = trim($edad);
 
-    // 🔹 NORMALIZACIÓN (minúsculas)
+    //NORMALIZACIÓN (minúsculas)
     $nombre = strtolower($nombre);
 
-    // 🔹 SANITIZACIÓN (evitar HTML o código malicioso)
+    //SANITIZACIÓN (evitar HTML o código malicioso)
     $nombre = htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8');
     $edad = htmlspecialchars($edad, ENT_QUOTES, 'UTF-8');
 
-    // Mostrar datos
-    echo "El nombre es: " . $nombre . "<br>";
+    //Mostrar datos
+    echo "El nombre es: " . stripslashes($nombre) . "<br>";
 
     // Validación básica
     if (is_numeric($edad)) {
