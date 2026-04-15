@@ -87,7 +87,7 @@
 
         $resultado = 0;
 
-        switch ($operacion) {
+        switch ($operacion) { //opciones de suma, resta y multiplicación
             case "suma":
                 $resultado = $num1 + $num2;
                 break;
